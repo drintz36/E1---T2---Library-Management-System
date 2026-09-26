@@ -1,7 +1,6 @@
 package ui;
 
 import models.Book;
-import models.EBook;
 import models.Librarian;
 import models.PhysicalBook;
 import services.BookService;
