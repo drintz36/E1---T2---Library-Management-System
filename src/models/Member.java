@@ -16,21 +16,12 @@ public class Member extends Person {
         this.borrowHistory = new ArrayList<>();
     }
 
-    // ─── Getter ───────────────────────────────────
-    public String getMemberId() {
-        return memberId;
-    }
+    // ─── Getters & Setters ────────────────────────
+    public String getMemberId()                  { return memberId; }
+    public void setMemberId(String memberId)     { this.memberId = memberId; }
+    public List<BorrowRecord> getBorrowHistory() { return borrowHistory; }
 
-    public List<BorrowRecord> getBorrowHistory() {
-        return borrowHistory;
-    }
-
-    // ─── Setter ───────────────────────────────────
-    public void setMemberId(String memberId) {
-        this.memberId = memberId;
-    }
-
-    // ─── Borrow History Methods ───────────────────
+    // ─── Add Borrow Record ────────────────────────
     public void addBorrowRecord(BorrowRecord record) {
         borrowHistory.add(record);
     }
@@ -38,13 +29,14 @@ public class Member extends Person {
     // ─── Override displayInfo ─────────────────────
     @Override
     public void displayInfo() {
-        System.out.println("============================");
-        System.out.println("         MEMBER INFO        ");
-        System.out.println("============================");
-        System.out.println("Member ID : " + memberId);
-        System.out.println("Name      : " + getName());
-        System.out.println("Email     : " + getEmail());
-        System.out.println("Books     : " + borrowHistory.size() + " borrowed");
-        System.out.println("============================");
+        System.out.println();
+        System.out.println("  ┌─────────────────────────────────────┐");
+        System.out.println("  │           MEMBER INFORMATION        │");
+        System.out.println("  ├─────────────────────────────────────┤");
+        System.out.printf( "  │  Member ID : %-23s │%n", memberId);
+        System.out.printf( "  │  Name      : %-23s │%n", getName());
+        System.out.printf( "  │  Email     : %-23s │%n", getEmail());
+        System.out.printf( "  │  Borrowed  : %-23s │%n", borrowHistory.size() + " book(s)");
+        System.out.println("  └─────────────────────────────────────┘");
     }
 }

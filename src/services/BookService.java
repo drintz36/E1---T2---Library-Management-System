@@ -1,6 +1,7 @@
 package services;
 
 import models.Book;
+import models.PhysicalBook;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,7 +19,7 @@ public class BookService {
     // ─── Add Book ─────────────────────────────────
     public void addBook(Book book) {
         books.add(book);
-        System.out.println("Book added successfully!");
+        System.out.println("  ✅ Book added successfully!");
     }
 
     // ─── Remove Book ──────────────────────────────
@@ -26,44 +27,31 @@ public class BookService {
         Book book = findBookById(bookId);
         if (book != null) {
             books.remove(book);
-            System.out.println("Book removed successfully!");
+            System.out.println("  ✅ Book removed successfully!");
         } else {
-            System.out.println("Book not found!");
-        }
-    }
-
-    // ─── Edit Book ────────────────────────────────
-    public void editBook(String bookId, String title, String author, String genre, int yearPublished, int quantity) {
-        Book book = findBookById(bookId);
-        if (book != null) {
-            book.setTitle(title);
-            book.setAuthor(author);
-            book.setGenre(genre);
-            book.setYearPublished(yearPublished);
-            book.setQuantity(quantity);
-            System.out.println("Book updated successfully!");
-        } else {
-            System.out.println("Book not found!");
+            System.out.println("  ❌ Book not found!");
         }
     }
 
     // ─── View All Books ───────────────────────────
     public void viewAllBooks() {
+        System.out.println();
         if (books.isEmpty()) {
-            System.out.println("No books available!");
+            System.out.println("  ❌ No books available!");
         } else {
-            System.out.println("============================");
-            System.out.println("        ALL BOOKS           ");
-            System.out.println("============================");
+            System.out.println("╔══════════════════════════════════════╗");
+            System.out.println("║              ALL BOOKS               ║");
+            System.out.println("╚══════════════════════════════════════╝");
             for (Book book : books) {
                 book.displayInfo();
             }
         }
     }
 
-    // ─── Search Book by Title ─────────────────────
+    // ─── Search By Title ──────────────────────────
     public void searchByTitle(String title) {
         boolean found = false;
+        System.out.println();
         for (Book book : books) {
             if (book.getTitle().toLowerCase().contains(title.toLowerCase())) {
                 book.displayInfo();
@@ -71,13 +59,14 @@ public class BookService {
             }
         }
         if (!found) {
-            System.out.println("❌ No book found with title: " + title);
+            System.out.println("  ❌ No book found with title: " + title);
         }
     }
 
-    // ─── Search Book by Author ────────────────────
+    // ─── Search By Author ─────────────────────────
     public void searchByAuthor(String author) {
         boolean found = false;
+        System.out.println();
         for (Book book : books) {
             if (book.getAuthor().toLowerCase().contains(author.toLowerCase())) {
                 book.displayInfo();
@@ -85,11 +74,11 @@ public class BookService {
             }
         }
         if (!found) {
-            System.out.println("No book found with author: " + author);
+            System.out.println("  ❌ No book found with author: " + author);
         }
     }
 
-    // ─── Find Book by ID ──────────────────────────
+    // ─── Find Book By ID ──────────────────────────
     public Book findBookById(String bookId) {
         for (Book book : books) {
             if (book.getBookId().equals(bookId)) {
@@ -102,5 +91,10 @@ public class BookService {
     // ─── Get All Books ────────────────────────────
     public List<Book> getAllBooks() {
         return books;
+    }
+
+    // ─── Set All Books ────────────────────────────
+    public void setBooks(List<Book> books) {
+        this.books = books;
     }
 }

@@ -13,39 +13,27 @@ public class PhysicalBook extends Book {
         this.condition = condition;
     }
 
-    // ─── Getters ──────────────────────────────────
-    public String getShelfNumber() {
-        return shelfNumber;
-    }
-
-    public String getCondition() {
-        return condition;
-    }
-
-    // ─── Setters ──────────────────────────────────
-    public void setShelfNumber(String shelfNumber) {
-        this.shelfNumber = shelfNumber;
-    }
-
-    public void setCondition(String condition) {
-        this.condition = condition;
-    }
+    // ─── Getters & Setters ────────────────────────
+    public String getShelfNumber()              { return shelfNumber; }
+    public String getCondition()                { return condition; }
+    public void setShelfNumber(String shelfNumber) { this.shelfNumber = shelfNumber; }
+    public void setCondition(String condition)  { this.condition = condition; }
 
     // ─── Override displayInfo ─────────────────────
     @Override
     public void displayInfo() {
-        System.out.println("============================");
-        System.out.println("      PHYSICAL BOOK INFO    ");
-        System.out.println("============================");
-        System.out.println("Book ID   : " + getBookId());
-        System.out.println("Title     : " + getTitle());
-        System.out.println("Author    : " + getAuthor());
-        System.out.println("Genre     : " + getGenre());
-        System.out.println("Year      : " + getYearPublished());
-        System.out.println("Quantity  : " + getQuantity());
-        System.out.println("Status    : " + (isAvailable() ? "Available ✅" : "Not Available ❌"));
-        System.out.println("Shelf No  : " + shelfNumber);
-        System.out.println("Condition : " + condition);
-        System.out.println("============================");
+        System.out.println();
+        System.out.println("  ┌─────────────────────────────────────┐");
+        System.out.println("  │           BOOK INFORMATION          │");
+        System.out.println("  ├─────────────────────────────────────┤");
+        System.out.printf( "  │  ID       : %-24s │%n", getBookId());
+        System.out.printf( "  │  Title    : %-24s │%n", getTitle());
+        System.out.printf( "  │  Author   : %-24s │%n", getAuthor());
+        System.out.printf( "  │  Genre    : %-24s │%n", getGenre());
+        System.out.printf( "  │  Year     : %-24s │%n", getYearPublished());
+        System.out.printf( "  │  Quantity : %-24s │%n", getQuantity());
+        System.out.printf( "  │  Shelf    : %-24s │%n", getShelfNumber());
+        System.out.printf( "  │  Status   : %-24s │%n", isAvailable() ? "Available ✅" : "Not Available ❌");
+        System.out.println("  └─────────────────────────────────────┘");
     }
 }

@@ -15,9 +15,9 @@ public class BorrowRecord {
 
     // ─── Constructor ──────────────────────────────
     public BorrowRecord(String recordId, String memberId, String bookId, String bookTitle) {
-        this.recordId = recordId;
-        this.memberId = memberId;
-        this.bookId = bookId;
+        this.recordId  = recordId;
+        this.memberId  = memberId;
+        this.bookId    = bookId;
         this.bookTitle = bookTitle;
         this.borrowDate = LocalDate.now();
         this.returnDate = null;
@@ -25,52 +25,33 @@ public class BorrowRecord {
     }
 
     // ─── Getters ──────────────────────────────────
-    public String getRecordId() {
-        return recordId;
-    }
+    public String getRecordId()    { return recordId; }
+    public String getMemberId()    { return memberId; }
+    public String getBookId()      { return bookId; }
+    public String getBookTitle()   { return bookTitle; }
+    public LocalDate getBorrowDate() { return borrowDate; }
+    public LocalDate getReturnDate() { return returnDate; }
+    public boolean isReturned()    { return isReturned; }
 
-    public String getMemberId() {
-        return memberId;
-    }
-
-    public String getBookId() {
-        return bookId;
-    }
-
-    public String getBookTitle() {
-        return bookTitle;
-    }
-
-    public LocalDate getBorrowDate() {
-        return borrowDate;
-    }
-
-    public LocalDate getReturnDate() {
-        return returnDate;
-    }
-
-    public boolean isReturned() {
-        return isReturned;
-    }
-
-    // ─── Return Method ────────────────────────────
+    // ─── Mark As Returned ─────────────────────────
     public void markAsReturned() {
         this.isReturned = true;
         this.returnDate = LocalDate.now();
     }
 
-    // ─── Display Method ───────────────────────────
+    // ─── Display Record ───────────────────────────
     public void displayRecord() {
-        System.out.println("============================");
-        System.out.println("       BORROW RECORD        ");
-        System.out.println("============================");
-        System.out.println("Record ID   : " + recordId);
-        System.out.println("Member ID   : " + memberId);
-        System.out.println("Book ID     : " + bookId);
-        System.out.println("Book Title  : " + bookTitle);
-        System.out.println("Borrow Date : " + borrowDate);
-        System.out.println("Return Date : " + (returnDate != null ? returnDate : "Not Returned Yet"));
-        System.out.println("Status      : " + (isReturned ? "Returned" : "Borrowing"));
-        System.out.println("============================");
+        System.out.println();
+        System.out.println("  ┌─────────────────────────────────────┐");
+        System.out.println("  │           BORROW RECORD             │");
+        System.out.println("  ├─────────────────────────────────────┤");
+        System.out.printf( "  │  Record ID  : %-22s │%n", recordId);
+        System.out.printf( "  │  Member ID  : %-22s │%n", memberId);
+        System.out.printf( "  │  Book ID    : %-22s │%n", bookId);
+        System.out.printf( "  │  Book Title : %-22s │%n", bookTitle);
+        System.out.printf( "  │  Borrow     : %-22s │%n", borrowDate);
+        System.out.printf( "  │  Return     : %-22s │%n", returnDate != null ? returnDate : "Not Returned Yet");
+        System.out.printf( "  │  Status     : %-22s │%n", isReturned ? "Returned ✅" : "Borrowing ❌");
+        System.out.println("  └─────────────────────────────────────┘");
     }
 }

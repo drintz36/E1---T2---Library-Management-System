@@ -19,138 +19,110 @@ public class MemberService {
         this.allBorrowRecords = new ArrayList<>();
     }
 
-    // ─── Register Member ──────────────────────────
+    // ─── Register ─────────────────────────────────
     public void register(String name, String email, String password) {
-        // Check if email already exists
-        for (Member member : members) {
-            if (member.getEmail().equals(email)) {
-                System.out.println("❌ Email already registered!");
+        for (Member m : members) {
+            if (m.getEmail().equals(email)) {
+                System.out.println("  ❌ Email already registered!");
                 return;
             }
         }
-        String id = "U" + (members.size() + 1);
+        String id       = "U" + (members.size() + 1);
         String memberId = "MEM" + (members.size() + 1);
-        Member member = new Member(id, name, email, password, memberId);
-        members.add(member);
-        System.out.println("✅ Member registered successfully!");
-        System.out.println("Your Member ID : " + memberId);
+        members.add(new Member(id, name, email, password, memberId));
+        System.out.println("  ✅ Member registered successfully!");
+        System.out.println("  Your Member ID : " + memberId);
     }
 
-    // ─── Login Member ─────────────────────────────
+    // ─── Login ────────────────────────────────────
     public Member login(String email, String password) {
-        for (Member member : members) {
-            if (member.getEmail().equals(email) &&
-                    member.getPassword().equals(password)) {
-                System.out.println("✅ Login successful! Welcome " + member.getName());
-                return member;
+        for (Member m : members) {
+            if (m.getEmail().equals(email) && m.getPassword().equals(password)) {
+                System.out.println("  ✅ Login successful! Welcome " + m.getName());
+                return m;
             }
         }
-        System.out.println("❌ Invalid email or password!");
+        System.out.println("  ❌ Invalid email or password!");
         return null;
     }
 
     // ─── Borrow Book ──────────────────────────────
     public void borrowBook(Member member, Book book) {
-        // Check if book is available
         if (!book.isAvailable()) {
-            System.out.println("❌ Sorry! This book is not available!");
+            System.out.println("  ❌ Sorry! This book is not available!");
             return;
         }
-        // Check if member already borrowed this book
-        for (BorrowRecord record : member.getBorrowHistory()) {
-            if (record.getBookId().equals(book.getBookId()) && !record.isReturned()) {
-                System.out.println("❌ You already borrowed this book!");
+        for (BorrowRecord r : member.getBorrowHistory()) {
+            if (r.getBookId().equals(book.getBookId()) && !r.isReturned()) {
+                System.out.println("  ❌ You already borrowed this book!");
                 return;
             }
         }
-        // Create borrow record
         String recordId = "REC" + (allBorrowRecords.size() + 1);
         BorrowRecord record = new BorrowRecord(recordId, member.getMemberId(), book.getBookId(), book.getTitle());
-
-        // Update book quantity
         book.setQuantity(book.getQuantity() - 1);
-
-        // Add record to member and global list
         member.addBorrowRecord(record);
         allBorrowRecords.add(record);
-
-        System.out.println("✅ Book borrowed successfully!");
-        System.out.println("Record ID : " + recordId);
-        System.out.println("Book      : " + book.getTitle());
-        System.out.println("Date      : " + record.getBorrowDate());
+        System.out.println("  ✅ Book borrowed successfully!");
+        System.out.println("  Record ID : " + recordId);
+        System.out.println("  Book      : " + book.getTitle());
+        System.out.println("  Date      : " + record.getBorrowDate());
     }
 
     // ─── Return Book ──────────────────────────────
     public void returnBook(Member member, Book book) {
-        // Find the borrow record
-        for (BorrowRecord record : member.getBorrowHistory()) {
-            if (record.getBookId().equals(book.getBookId()) && !record.isReturned()) {
-                // Mark as returned
-                record.markAsReturned();
-                // Update book quantity
+        for (BorrowRecord r : member.getBorrowHistory()) {
+            if (r.getBookId().equals(book.getBookId()) && !r.isReturned()) {
+                r.markAsReturned();
                 book.setQuantity(book.getQuantity() + 1);
-                System.out.println("✅ Book returned successfully!");
-                System.out.println("Book  : " + book.getTitle());
-                System.out.println("Date  : " + record.getReturnDate());
+                System.out.println("  ✅ Book returned successfully!");
+                System.out.println("  Book : " + book.getTitle());
+                System.out.println("  Date : " + r.getReturnDate());
                 return;
             }
         }
-        System.out.println("❌ No borrow record found for this book!");
+        System.out.println("  ❌ No borrow record found for this book!");
     }
 
-    // ─── View My Borrow History ───────────────────
+    // ─── View My History ──────────────────────────
     public void viewMyHistory(Member member) {
+        System.out.println();
         if (member.getBorrowHistory().isEmpty()) {
-            System.out.println("❌ No borrow history found!");
+            System.out.println("  ❌ No borrow history found!");
         } else {
-            System.out.println("============================");
-            System.out.println("      MY BORROW HISTORY     ");
-            System.out.println("============================");
-            for (BorrowRecord record : member.getBorrowHistory()) {
-                record.displayRecord();
-            }
-        }
-    }
-
-    // ─── View All Members ─────────────────────────
-    public void viewAllMembers() {
-        if (members.isEmpty()) {
-            System.out.println("❌ No members registered!");
-        } else {
-            System.out.println("============================");
-            System.out.println("        ALL MEMBERS         ");
-            System.out.println("============================");
-            for (Member member : members) {
-                member.displayInfo();
+            System.out.println("╔══════════════════════════════════════╗");
+            System.out.println("║           MY BORROW HISTORY          ║");
+            System.out.println("╚══════════════════════════════════════╝");
+            for (BorrowRecord r : member.getBorrowHistory()) {
+                r.displayRecord();
             }
         }
     }
 
     // ─── View All Borrow Records ──────────────────
     public void viewAllBorrowRecords() {
+        System.out.println();
         if (allBorrowRecords.isEmpty()) {
-            System.out.println("❌ No borrow records found!");
+            System.out.println("  ❌ No borrow records found!");
         } else {
-            System.out.println("============================");
-            System.out.println("     ALL BORROW RECORDS     ");
-            System.out.println("============================");
-            for (BorrowRecord record : allBorrowRecords) {
-                record.displayRecord();
+            System.out.println("╔══════════════════════════════════════╗");
+            System.out.println("║          ALL BORROW RECORDS          ║");
+            System.out.println("╚══════════════════════════════════════╝");
+            for (BorrowRecord r : allBorrowRecords) {
+                r.displayRecord();
             }
         }
     }
 
-    // ─── Get All Members ──────────────────────────
-    public List<Member> getAllMembers() {
-        return members;
-    }
+    // ─── Getters & Setters ────────────────────────
+    public List<Member> getAllMembers()             { return members; }
+    public void setMembers(List<Member> members)   { this.members = members; }
+    public List<BorrowRecord> getAllBorrowRecords() { return allBorrowRecords; }
+    public void setAllBorrowRecords(List<BorrowRecord> records) { this.allBorrowRecords = records; }
 
-    // ─── Find Member by ID ────────────────────────
     public Member findMemberById(String memberId) {
-        for (Member member : members) {
-            if (member.getMemberId().equals(memberId)) {
-                return member;
-            }
+        for (Member m : members) {
+            if (m.getMemberId().equals(memberId)) return m;
         }
         return null;
     }
